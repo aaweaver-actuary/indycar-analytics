@@ -1,0 +1,38 @@
+[project]
+name = "indycar-analytics"
+version = "0.1.0"
+description = "Local-first IndyCar analytics pipeline skeleton for Phase 1 foundations."
+readme = "README.md"
+authors = [
+    { name = "Andy Weaver", email = "andrewayersweaver@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "dbt-core>=1.11.9",
+    "dbt-duckdb>=1.10.1",
+    "duckdb>=1.5.2",
+    "indycarpy>=0.1.0",
+    "pandas>=3.0.2",
+    "pydantic>=2.11.7",
+    "pyarrow>=24.0.0",
+    "rich>=14.2.0",
+    "typer>=0.16.1",
+]
+
+[project.scripts]
+indycar-analytics = "indycar_analytics.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.0,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.15.12",
+    "ty>=0.0.34",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
